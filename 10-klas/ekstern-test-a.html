@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>Залік · Інформатика 10 · Тест А</title>
+<title>Залік · Інформатика 10 · Тест</title>
 <style>
 :root{--bg:#f6f7f9;--card:#fff;--ink:#1b2430;--grey:#5d6b7a;--line:#dfe4ea;--navy:#1f3b63;--green:#1f7a4d;--red:#b3261e}
 @media (prefers-color-scheme:dark){:root{--bg:#13171c;--card:#1b2026;--ink:#e8edf2;--grey:#9fb0c0;--line:#2c343d;--navy:#9dc0ef;--green:#5fd39a;--red:#ff8a80}}
@@ -47,7 +47,7 @@ table.t th{background:var(--bg)}
 <body>
 <div class="wrap">
 <h1>Залік з інформатики, 10 клас</h1>
-<p class="sub">Екстернат · тест А · 24 запитання</p>
+<p class="sub">Екстернат · тест · 24 запитання</p>
 <div id="app"></div>
 </div>
 <script>
@@ -401,7 +401,7 @@ function teacher(){
   const d=new Date(),ds=[d.getDate(),d.getMonth()+1,d.getFullYear()].map((x,k)=>k<2&&x<10?"0"+x:x).join(".");
   const tm=String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0");
   const tc=document.getElementById("tc");
-  tc.innerHTML='<div class="card teach"><p class="pair">'+esc(who||"(без імені)")+'</p><p>Дата: '+ds+', '+tm+'<br>Варіант: А<br>Правильно: '+fmt(res.s)+' з '+N+'<br>Оцінка: '+res.g+' з 12<br>Питання з помилками: '+(res.bad.length?res.bad.join(", "):"немає")+'</p></div>';
+  tc.innerHTML='<div class="card teach"><p class="pair">'+esc(who||"(без імені)")+'</p><p>Дата: '+ds+', '+tm+'<br>Правильно: '+fmt(res.s)+' з '+N+'<br>Оцінка: '+res.g+' з 12<br>Питання з помилками: '+(res.bad.length?res.bad.join(", "):"немає")+'</p></div>';
   tc.hidden=false;tc.scrollIntoView({block:"nearest"});
 }
 app.addEventListener("click",e=>{
