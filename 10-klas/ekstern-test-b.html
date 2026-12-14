@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Залік · Інформатика 10 · Тест Б</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1b2430;--grey:#5d6b7a;--line:#dfe4ea;--navy:#1f3b63;--green:#1f7a4d;--red:#b3261e}
+@media (prefers-color-scheme:dark){:root{--bg:#13171c;--card:#1b2026;--ink:#e8edf2;--grey:#9fb0c0;--line:#2c343d;--navy:#9dc0ef;--green:#5fd39a;--red:#ff8a80}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:20px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;padding:0 14px 48px;-webkit-text-size-adjust:100%}
+.wrap{max-width:680px;margin:0 auto}
+h1{font-size:26px;line-height:1.2;margin:22px 0 4px}
+.sub{color:var(--grey);font-size:16px;margin:0 0 16px}
+.bar{height:8px;background:var(--line);border-radius:8px;overflow:hidden}
+.bar span{display:block;height:100%;background:var(--navy);transition:width .3s}
+.step{color:var(--grey);font-size:16px;margin:8px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:10px 0}
+.tag{display:inline-block;font-size:14px;font-weight:700;color:#fff;background:var(--navy);border-radius:20px;padding:3px 12px;margin-bottom:10px}
+.q{font-weight:600;font-size:22px;margin:0 0 14px}
+.opt,.btn{display:block;width:100%;min-height:58px;font:inherit;font-weight:600;text-align:left;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0;cursor:pointer}
+.opt.sel{border-color:var(--navy);background:color-mix(in srgb,var(--navy) 18%,transparent)}
+.btn{text-align:center}
+.btn.main{color:var(--bg);background:var(--navy);border-color:var(--navy)}
+.nav{display:flex;gap:10px}
+.nav .btn{flex:1}
+.btn:disabled{opacity:.4;cursor:default}
+input[type=text],select{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:12px 14px;min-height:56px;margin:6px 0 14px}
+select{margin:4px 0 14px}
+label{font-size:16px;color:var(--grey)}
+table.t{border-collapse:collapse;margin:0 0 14px;font-size:17px;width:100%}
+table.t th,table.t td{border:1px solid var(--line);padding:6px 8px;text-align:left}
+table.t th{background:var(--bg)}
+.pair{font-weight:600;margin:0}
+.right{margin:8px 0 14px;padding:10px 14px;background:var(--bg);border-radius:12px}
+.right div{margin:4px 0}
+.big{font-size:44px;font-weight:700;margin:6px 0}
+.grid{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.grid button{width:52px;height:52px;font:inherit;font-weight:700;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.grid button.done{border-color:var(--navy);background:color-mix(in srgb,var(--navy) 18%,transparent)}
+.teach{border:2px dashed var(--navy)}
+@media(min-width:700px){body{font-size:21px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Залік з інформатики, 10 клас</h1>
+<p class="sub">Екстернат · тест Б · 24 запитання</p>
+<div id="app"></div>
+</div>
+<script>
+const Q=[
+{
+"n": 1,
+"q": "Які основні інформаційні процеси?",
+"o": [
+"Пошук, сортування та захист повідомлень",
+"Кодування, групування та розповсюдження повідомлень",
+"Передавання, опрацювання та зберігання повідомлень",
+"Використання, накопичення та шифрування повідомлень"
+]
+},
+{
+"n": 2,
+"q": "Що таке двохетапна перевірка (двофакторна авторизація)?",
+"o": [
+"Одночасний вхід з двох різних комп’ютерів",
+"Вхід в обліковий запис, де крім логіна й пароля треба виконати ще одну дію, наприклад ввести код із СМС",
+"Уведення пароля двічі підряд для підтвердження",
+"Вхід за ПІН-кодом банківської картки"
+]
+},
+{
+"n": 3,
+"q": "З яких частин складаються органайзери?",
+"o": [
+"Словник, атлас, хрестоматія",
+"Календар, адресна книга, записник",
+"Браузер, електронна пошта, форум",
+"Калькулятор, текстовий процесор, графічний редактор"
+]
+},
+{
+"n": 4,
+"q": "Що таке електронна комерція?",
+"o": [
+"Будь-яка торгівля, у якій сторони взаємодіють за допомогою електронних засобів",
+"Виконання функцій державного управління за допомогою ІКТ",
+"Доступ клієнтів до власних рахунків через сайт банку",
+"Планування діяльності за допомогою онлайн-календаря"
+]
+},
+{
+"n": 5,
+"q": "Що таке штучний інтелект?",
+"o": [
+"Наука про зберігання великих обсягів даних",
+"Область інформатики, що розробляє комп’ютерні системи й програми, які імітують роботу людського розуму",
+"Розділ інформатики про створення комп’ютерних мереж",
+"Технологія виготовлення мікросхем для комп’ютерів"
+]
+},
+{
+"n": 6,
+"q": "Яка комп’ютерна модель відтворює зміни властивостей об’єкта, що змінюються випадково?",
+"o": [
+"Графічна",
+"Розрахункова (математична)",
+"Імітаційна",
+"Текстова"
+]
+},
+{
+"n": 7,
+"q": "Що роблять у графічній комп’ютерній моделі?",
+"o": [
+"Лише виконують розрахунки за формулами",
+"Відтворюють випадкові процеси",
+"Лише зберігають текстові документи",
+"Будують і змінюють графічне зображення об’єкта"
+]
+},
+{
+"n": 8,
+"q": "Що таке комп’ютерний експеримент?",
+"o": [
+"Створення комп’ютерної програми для гри",
+"Дослідження реального об’єкта без моделі",
+"Дослідження моделі об’єкта за допомогою комп’ютерного моделювання",
+"Перевірка роботи комп’ютера на помилки"
+]
+},
+{
+"n": 9,
+"q": "У чому полягає суть комп’ютерного експерименту?",
+"o": [
+"Багато разів запускати програму з різними наборами вхідних даних і дивитися кінцеві результати",
+"Один раз запустити програму з одним набором даних",
+"Лише записати результати в зошит без запуску програми",
+"Лише змінити вигляд таблиці"
+]
+},
+{
+"n": 10,
+"q": "Ряд чисел: 6; 2; 6; 9; 6; 4. Яка мода цього ряду?",
+"o": [
+"6",
+"2",
+"9",
+"5,5"
+]
+},
+{
+"n": 11,
+"q": "Ряд чисел: 2; 4; 6; 10. Чому дорівнює медіана цього ряду?",
+"o": [
+"4",
+"5,5",
+"6",
+"5"
+]
+},
+{
+"n": 12,
+"q": "Що таке лінія тренду?",
+"o": [
+"Лінія, уздовж якої розташовуються на діаграмі точки ряду даних",
+"Лінія, яка показує середнє арифметичне",
+"Лінія, що ділить діаграму навпіл",
+"Лінія, що з’єднує найбільше і найменше значення"
+]
+},
+{
+"n": 13,
+"q": "Якого значення має набути цільова функція в задачі оптимізації?",
+"o": [
+"Тільки нульового",
+"Тільки числа 100",
+"Будь-якого, вимог немає",
+"Максимального або мінімального"
+]
+},
+{
+"n": 14,
+"q": "Вклад 20 000 грн покладено на 3 місяці під 12 % річних (без капіталізації). Який прибуток отримає вкладник?",
+"o": [
+"2 400 грн",
+"240 грн",
+"7 200 грн",
+"600 грн"
+]
+},
+{
+"n": 15,
+"q": "Установіть відповідність між оператором у запиті й тим, що він означає. У полі відповіді запишіть пари, наприклад: 1-А, 2-Б, 3-В, 4-Г.",
+"l": [
+"And",
+"Or",
+"Not",
+"Like"
+],
+"r": [
+"Пошук фрагмента тексту за зразком",
+"Логічне «Або»",
+"Логічне «І»",
+"Заперечення"
+]
+},
+{
+"n": 16,
+"q": "Які основні об’єкти бази даних Access?",
+"o": [
+"Тексти, малюнки, звуки, відео",
+"Таблиці, форми, запити, звіти",
+"Слайди, таблиці, діаграми, звіти",
+"Сторінки, абзаци, шрифти, стилі"
+]
+},
+{
+"n": 17,
+"q": "Що таке зовнішній (вторинний) ключ?",
+"o": [
+"Ключ, що визначає порядок сортування",
+"Ключ, який є паролем до таблиці",
+"Ключ, який не можна змінювати",
+"Поле, що посилається на первинний ключ іншої таблиці"
+]
+},
+{
+"n": 18,
+"t": [
+[
+"ID",
+"Прізвище",
+"Клас",
+"Інформатика",
+"Місто"
+],
+[
+"1",
+"Коваленко",
+"10-А",
+"9",
+"Львів"
+],
+[
+"2",
+"Шевчук",
+"10-Б",
+"11",
+"Київ"
+],
+[
+"3",
+"Бондар",
+"10-А",
+"7",
+"Львів"
+],
+[
+"4",
+"Мельник",
+"10-Б",
+"12",
+"Одеса"
+],
+[
+"5",
+"Ткаченко",
+"10-А",
+"10",
+"Київ"
+]
+],
+"q": "У таблиці «Учні» (див. таблицю вище) у запиті в стовпці «Прізвище» записали умову Like \"Б*\". Скільки записів буде в результаті?",
+"o": [
+"1",
+"2",
+"3",
+"5"
+]
+},
+{
+"n": 19,
+"q": "Між якими знаками в умові запиту записують дату, наприклад >#01.11.2017#?",
+"o": [
+"Між квадратними дужками",
+"Між знаками #",
+"Між лапками",
+"Між круглими дужками"
+]
+},
+{
+"n": 20,
+"q": "Audacity — це:",
+"o": [
+"Текстовий редактор",
+"Відеоредактор",
+"Редактор аудіоданих",
+"Браузер"
+]
+},
+{
+"n": 21,
+"q": "Який тег HTML створює гіперпосилання?",
+"o": [
+"p",
+"hr",
+"a (з атрибутом href)",
+"img"
+]
+},
+{
+"n": 22,
+"q": "Яка з програм є системою керування веб-контентом (WCMS)?",
+"o": [
+"WordPress",
+"Paint",
+"Audacity",
+"Блокнот"
+]
+},
+{
+"n": 23,
+"q": "Якого розміру бажано робити зображення для сайту?",
+"o": [
+"Не менше ніж 4 Мбайт",
+"Не більше ніж 400 Мбайт",
+"Не більше ніж 40 Кбайт",
+"Розмір не має значення"
+]
+},
+{
+"n": 24,
+"q": "Що таке SMM?",
+"o": [
+"Реєстрація сайту в пошукових каталогах",
+"Реклама сайту в соціальних мережах і медіа",
+"Коригування HTML-коду сайту",
+"Стиснення зображень"
+]
+}
+];
+const _z="WzIsIDEsIDEsIDAsIDEsIDIsIDMsIDIsIDAsIDAsIDMsIDAsIDMsIDMsIFsyLCAxLCAzLCAwXSwgMSwgMywgMCwgMSwgMiwgMiwgMCwgMiwgMV0=";
+const LET="абвг",UP="АБВГ";
+const N=Q.length;
+let i=0,who="",ans=new Array(N).fill(null),fin=false,res=null;
+const app=document.getElementById("app");
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
+function start(){
+  app.innerHTML='<div class="card"><label for="nm">Прізвище та ім’я</label><input type="text" id="nm" autocomplete="off" value="'+esc(who)+'">'+
+  '<p class="sub">Відповідай по одному запитанню. До попередніх можна повернутися й змінити відповідь. Правильні відповіді не показуються. Таймера немає. Дані нікуди не надсилаються.</p>'+
+  '<button class="btn main" id="go">Почати</button></div>';
+}
+function show(){
+  const q=Q[i];
+  let h='<div class="bar"><span style="width:'+(i/N*100)+'%"></span></div><p class="step">Питання '+(i+1)+' з '+N+'</p><div class="card">';
+  h+='<p class="q">'+(i+1)+'. '+esc(q.q)+'</p>';
+  if(q.t) h+='<table class="t">'+q.t.map((r,k)=>'<tr>'+r.map(c=>k?'<td>'+esc(c)+'</td>':'<th>'+esc(c)+'</th>').join('')+'</tr>').join('')+'</table>';
+  if(q.o){
+    h+=q.o.map((t,j)=>'<button class="opt'+(ans[i]===j?' sel':'')+'" data-j="'+j+'">'+LET[j]+') '+esc(t)+'</button>').join('');
+  }else{
+    h+='<div class="right">'+q.r.map((t,j)=>'<div><b>'+UP[j]+')</b> '+esc(t)+'</div>').join('')+'</div>';
+    h+=q.l.map((t,k)=>'<p class="pair">'+(k+1)+') '+esc(t)+'</p><select data-k="'+k+'"><option value="">— вибери —</option>'+
+      UP.split('').map((u,j)=>'<option value="'+j+'"'+(ans[i]&&ans[i][k]===j?' selected':'')+'>'+u+') '+esc(q.r[j])+'</option>').join('')+'</select>').join('');
+  }
+  h+='<div class="nav"><button class="btn" id="prev"'+(i?'':' disabled')+'>← Назад</button><button class="btn main" id="next">'+(i+1<N?'Далі →':'Далі: перегляд')+'</button></div></div>';
+  app.innerHTML=h;window.scrollTo(0,0);
+}
+function isDone(k){const a=ans[k];return a!==null&&(Array.isArray(a)?a.every(x=>x!==null):true);}
+function review(){
+  const left=ans.map((a,k)=>isDone(k)?0:1).reduce((a,b)=>a+b,0);
+  app.innerHTML='<div class="bar"><span style="width:100%"></span></div><div class="card"><p class="q">Перегляд відповідей</p>'+
+  '<p>Без відповіді: '+left+'. Натисни номер, щоб повернутися до запитання.</p><div class="grid">'+
+  Q.map((q,k)=>'<button data-g="'+k+'" class="'+(isDone(k)?'done':'')+'">'+(k+1)+'</button>').join('')+'</div>'+
+  '<button class="btn main" id="fin">Завершити</button></div>';window.scrollTo(0,0);
+}
+const GR=[[23,12],[21,11],[19,10],[17,9],[15,8],[12,7],[10,6],[8,5],[6,4],[4,3],[2,2],[0,1]];
+function calc(){
+  const K=JSON.parse(atob(_z));let s=0,bad=[];
+  Q.forEach((q,k)=>{
+    const a=ans[k],r=K[k];let p=0;
+    if(q.o) p=a===r?1:0;
+    else if(a){const c=a.filter((x,m)=>x===r[m]).length;p=c===4?1:c===3?0.5:0;}
+    s+=p; if(p<1) bad.push(k+1);
+  });
+  const g=GR.find(x=>Math.floor(s)>=x[0])[1];
+  return {s,bad,g};
+}
+const fmt=n=>String(n).replace(".",",");
+function result(){
+  res=res||calc();
+  app.innerHTML='<div class="bar"><span style="width:100%"></span></div><div class="card"><p class="step">Тест завершено</p>'+
+  '<div class="big">'+fmt(res.s)+' з '+N+'</div><p class="q">Оцінка: '+res.g+' з 12</p>'+
+  '<button class="btn main" id="tch">Показати результат для вчителя</button><div id="tc" hidden></div></div>';
+  window.scrollTo(0,0);
+}
+function teacher(){
+  const d=new Date(),ds=[d.getDate(),d.getMonth()+1,d.getFullYear()].map((x,k)=>k<2&&x<10?"0"+x:x).join(".");
+  const tm=String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0");
+  const tc=document.getElementById("tc");
+  tc.innerHTML='<div class="card teach"><p class="pair">'+esc(who||"(без імені)")+'</p><p>Дата: '+ds+', '+tm+'<br>Варіант: Б<br>Правильно: '+fmt(res.s)+' з '+N+'<br>Оцінка: '+res.g+' з 12<br>Питання з помилками: '+(res.bad.length?res.bad.join(", "):"немає")+'</p></div>';
+  tc.hidden=false;tc.scrollIntoView({block:"nearest"});
+}
+app.addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b||fin&&b.id!=="tch")return;
+  if(b.id==="go"){who=document.getElementById("nm").value.trim();if(!who){document.getElementById("nm").focus();return;}show();}
+  else if(b.id==="prev"){i--;show();}
+  else if(b.id==="next"){if(i+1<N){i++;show();}else review();}
+  else if(b.dataset.g!==undefined){i=+b.dataset.g;show();}
+  else if(b.id==="fin"){const left=ans.filter((a,k)=>!isDone(k)).length;if(left&&!confirm("Є запитання без відповіді: "+left+". Завершити?"))return;if(!left&&!confirm("Завершити тест? Після цього змінити відповіді не можна."))return;fin=true;result();}
+  else if(b.id==="tch")teacher();
+  else if(b.classList.contains("opt")){ans[i]=+b.dataset.j;app.querySelectorAll(".opt").forEach(x=>x.classList.toggle("sel",x===b));}
+});
+app.addEventListener("change",e=>{
+  const s=e.target;if(s.tagName!=="SELECT")return;
+  const a=ans[i]||[null,null,null,null];a[+s.dataset.k]=s.value===""?null:+s.value;ans[i]=a;
+});
+start();
+</script>
+</body>
+</html>
