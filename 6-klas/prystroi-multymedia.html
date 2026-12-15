@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Пристрої для мультимедіа · 6 клас</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1b2430;--grey:#5d6b7a;--line:#dfe4ea;--navy:#1f3b63;--green:#1f7a4d;--red:#b3261e}
+@media (prefers-color-scheme:dark){:root{--bg:#13171c;--card:#1b2026;--ink:#e8edf2;--grey:#9fb0c0;--line:#2c343d;--navy:#9dc0ef;--green:#5fd39a;--red:#ff8a80}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:20px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;padding:0 14px 48px}
+.wrap{max-width:760px;margin:0 auto}
+h1{font-size:26px;margin:22px 0 4px}
+.sub{color:var(--grey);font-size:16px;margin:0 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:10px 0}
+.pic,.name{background:var(--card);border:3px solid var(--line);border-radius:12px;cursor:pointer;font:inherit;color:var(--ink);padding:8px}
+.pic{display:flex;align-items:center;justify-content:center;height:140px}
+.pic img{max-width:100%;max-height:120px;border-radius:6px}
+.name{min-height:58px;font-weight:600}
+.sel{border-color:var(--navy);box-shadow:0 0 0 3px var(--navy)}
+.done{border-color:var(--green);opacity:.55;cursor:default}
+.bad{border-color:var(--red)}
+#msg{font-size:19px;min-height:30px;margin:10px 0}
+#again{display:none;width:100%;min-height:54px;font:inherit;font-weight:600;color:var(--bg);background:var(--navy);border:0;border-radius:12px;margin-top:10px;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Як називаються ці пристрої?</h1>
+<p class="sub">Інформатика, 6 клас · вправа 8, с. 95. Торкнись картинки, потім назви.</p>
+<div class="grid" id="pics"></div>
+<div class="grid" id="names"></div>
+<div id="msg"></div>
+<button id="again">Ще раз</button>
+</div>
+<script>
+const D=[["mikrofon","мікрофон"],["kardrider","кардрідер"],["navushnyky","навушники"],["zvukova-karta","звукова карта"],["karta-pamyati","карта пам'яті"],["usb-port","USB-порт"]];
+const sh=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(p=>p[1]);
+let sel=null,ok=0,tries=0;
+const P=document.getElementById('pics'),N=document.getElementById('names'),M=document.getElementById('msg'),A=document.getElementById('again');
+function start(){
+  sel=null;ok=0;tries=0;M.textContent='';A.style.display='none';P.innerHTML='';N.innerHTML='';
+  sh(D).forEach(d=>{const b=document.createElement('button');b.className='pic';b.dataset.k=d[0];b.innerHTML='<img src="img/'+d[0]+'.jpg" alt="пристрій">';b.onclick=()=>pick(b);P.appendChild(b)});
+  sh(D).forEach(d=>{const b=document.createElement('button');b.className='name';b.dataset.k=d[0];b.textContent=d[1];b.onclick=()=>pair(b);N.appendChild(b)});
+}
+function pick(b){if(b.classList.contains('done'))return;if(sel)sel.classList.remove('sel');sel=b;b.classList.add('sel');M.textContent='';}
+function pair(n){
+  if(n.classList.contains('done'))return;
+  if(!sel){M.textContent='Спочатку торкнись картинки.';return}
+  tries++;
+  if(sel.dataset.k===n.dataset.k){sel.classList.remove('sel');sel.classList.add('done');n.classList.add('done');sel=null;ok++;M.textContent='Правильно!';
+    if(ok===D.length){M.textContent='Усе вірно! Спроб: '+tries+' (найкраще — 6).';A.style.display='block'}}
+  else{n.classList.add('bad');setTimeout(()=>n.classList.remove('bad'),700);M.textContent='Не те. Спробуй іншу назву.'}
+}
+A.onclick=start;start();
+</script>
+</body>
+</html>
